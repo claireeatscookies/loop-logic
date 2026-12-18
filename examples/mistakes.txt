@@ -1,0 +1,9 @@
+# This pattern has mistakes on purpose. Can the checker find them all?
+
+R1: 6 sc in MR (6)
+R2: inc in each st (12)
+R3: [sc, inc] x6 (16)          # the count in brackets is wrong
+R4: [2 sc, inc] x6 (24)
+R5: [3 sc, inc] x5 (30)        # repeats 5 times instead of 6
+R6: scc around (30)            # typo in the stitch name
+R8: sc around (30)             # round 7 is missing

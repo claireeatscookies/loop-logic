@@ -1,0 +1,18 @@
+# Classic amigurumi ball
+# Any yarn works - use a hook a little smaller than the yarn label says,
+# so the stuffing doesn't show through.
+
+R1: 6 sc in MR (6)
+R2: inc x6 (12)
+R3: [sc, inc] x6 (18)
+R4: [2 sc, inc] x6 (24)
+R5: [3 sc, inc] x6 (30)
+R6: [4 sc, inc] x6 (36)
+R7-12: sc around (36)
+R13: [4 sc, dec] x6 (30)
+R14: [3 sc, dec] x6 (24)
+R15: [2 sc, dec] x6 (18)
+Stuff the ball firmly.
+R16: [sc, dec] x6 (12)
+R17: dec x6 (6)
+Fasten off and close the hole.

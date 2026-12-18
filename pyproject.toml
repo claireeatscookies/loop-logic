@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "looplogic"
+version = "0.2.0"
+description = "Crochet patterns are programs: check them, explain them, design them with math, and follow them step by step in a web app."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+dev = ["pytest", "matplotlib"]
+
+[project.scripts]
+looplogic = "looplogic.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
