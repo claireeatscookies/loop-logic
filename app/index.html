@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2f6f9f">
+<meta name="description" content="Design crochet patterns with math, check them for mistakes, and follow them one stitch at a time.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Loop Logic">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Loop Logic</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <h1>Loop Logic</h1>
+  <span id="status" class="status" role="status">Getting ready…</span>
+</header>
+
+<div id="install-tip" class="tip" hidden>
+  <div>
+    <b>Add Loop Logic to your home screen</b>
+    <span id="install-text"></span>
+  </div>
+  <button type="button" class="link" id="install-close" aria-label="Close">✕</button>
+</div>
+
+<main>
+
+<!-- ============================== MAKE ============================== -->
+<section id="make" class="screen" data-screen>
+  <h2>Make a pattern</h2>
+  <p class="lede">Choose a shape and your gauge. Loop Logic works out every round with math.</p>
+
+  <fieldset class="shapes">
+    <legend>Shape</legend>
+    <label><input type="radio" name="shape" value="ball" checked><span>
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/></svg>Ball</span></label>
+    <label><input type="radio" name="shape" value="egg"><span>
+      <svg viewBox="0 0 40 40"><ellipse cx="20" cy="21" rx="12" ry="16"/></svg>Egg</span></label>
+    <label><input type="radio" name="shape" value="cone"><span>
+      <svg viewBox="0 0 40 40"><path d="M20 4 L34 35 L6 35 Z"/></svg>Cone</span></label>
+    <label><input type="radio" name="shape" value="dome"><span>
+      <svg viewBox="0 0 40 40"><path d="M5 30 A15 15 0 0 1 35 30 Z"/></svg>Dome</span></label>
+    <label><input type="radio" name="shape" value="custom"><span>
+      <svg viewBox="0 0 40 40"><path d="M20 4 C34 8 30 20 33 34 L7 34 C10 20 6 8 20 4 Z"/></svg>Custom</span></label>
+  </fieldset>
+
+  <div class="fields">
+    <label>Size (mm)<input id="size" type="number" inputmode="decimal" value="54"></label>
+    <label id="height-field" hidden>Height (mm)<input id="height" type="number" inputmode="decimal" value="70"></label>
+    <label>Stitches in 10 cm<input id="sts" type="number" inputmode="decimal" step="0.5" value="16"></label>
+    <label>Rounds in 10 cm<input id="rnds" type="number" inputmode="decimal" step="0.5" value="18"></label>
+    <label>Magic ring stitches<input id="ring" type="number" inputmode="numeric" value="6"></label>
+  </div>
+  <label id="points-field" class="full" hidden>Outline points (r,z in mm, one per line)
+    <textarea id="points" rows="6">0,0
+15,8
+24,25
+24,45
+15,62
+0,70</textarea></label>
+  <details class="help-inline">
+    <summary>What is gauge?</summary>
+    <p>Crochet a small square in single crochet with your yarn and hook. Lay a ruler on it and count
+    how many stitches fit across 10 cm, and how many rounds fit going up. Different yarns give
+    different numbers, so the same pattern can come out bigger or smaller.</p>
+  </details>
+
+  <button type="button" class="primary wide" id="make-btn" disabled>Make pattern</button>
+  <div id="make-out" aria-live="polite"></div>
+</section>
+
+<!-- ============================== CHECK ============================= -->
+<section id="check" class="screen" data-screen hidden>
+  <h2>Check a pattern</h2>
+  <p class="lede">Type or paste a pattern, one round per line, like <code>R3: [sc, inc] x6 (18)</code>.</p>
+  <textarea id="pattern" rows="10" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+  <div class="row">
+    <button type="button" class="primary" id="check-btn" disabled>Check</button>
+    <button type="button" class="ghost" id="example-btn">Example</button>
+    <button type="button" class="ghost" id="clear-btn">Clear</button>
+  </div>
+  <div id="check-out" aria-live="polite"></div>
+</section>
+
+<!-- ============================= CROCHET ============================ -->
+<section id="crochet" class="screen" data-screen hidden>
+  <div id="guide-empty">
+    <h2>Crochet step by step</h2>
+    <p class="lede">Make or check a pattern first, then tap <b>Start crocheting</b>.</p>
+    <button type="button" class="primary wide" id="try-ball" disabled>Try a simple ball</button>
+  </div>
+
+  <div id="guide" hidden>
+    <div class="guide-head">
+      <div>
+        <div id="g-title" class="g-title"></div>
+        <div id="g-text" class="g-text"></div>
+      </div>
+      <select id="g-round" aria-label="Jump to round"></select>
+    </div>
+    <div class="bar"><div id="g-bar"></div></div>
+
+    <button type="button" id="g-card" class="stepcard" aria-live="polite" aria-label="Next stitch"></button>
+
+    <div class="g-controls">
+      <button type="button" class="ghost" id="g-prev">← Back</button>
+      <span id="g-count" class="g-count"></span>
+      <button type="button" class="primary" id="g-next">Next →</button>
+    </div>
+
+    <div id="g-chips" class="chips"></div>
+
+    <div class="toggles">
+      <label><input type="checkbox" id="opt-awake" checked> Keep screen on</label>
+      <label><input type="checkbox" id="opt-buzz" checked> Buzz when a round is done</label>
+    </div>
+  </div>
+</section>
+
+<!-- =============================== HELP ============================= -->
+<section id="help" class="screen" data-screen hidden>
+  <h2>Help</h2>
+
+  <div class="card">
+    <h3>Install on your phone</h3>
+    <p><b>iPhone or iPad:</b> open this page in Safari, tap the <b>Share</b> button
+      (a square with an arrow), then <b>Add to Home Screen</b>.</p>
+    <p><b>Android:</b> open this page in Chrome, tap <b>⋮</b>, then <b>Install app</b>
+      (or <b>Add to Home screen</b>).</p>
+    <button type="button" class="primary" id="install-btn" hidden>Install app</button>
+    <p class="small">After the first time, Loop Logic works without the internet.</p>
+  </div>
+
+  <div class="card">
+    <h3>Stitches</h3>
+    <dl class="glossary">
+      <dt>sc</dt><dd>single crochet</dd>
+      <dt>hdc</dt><dd>half double crochet</dd>
+      <dt>dc</dt><dd>double crochet</dd>
+      <dt>inc</dt><dd>increase: 2 single crochets in the same stitch</dd>
+      <dt>dec</dt><dd>decrease: crochet 2 stitches together</dd>
+      <dt>MR</dt><dd>magic ring: an adjustable loop you start a round piece in</dd>
+      <dt>[ ] x6</dt><dd>repeat what is inside the brackets 6 times</dd>
+      <dt>(18)</dt><dd>you should have 18 stitches at the end of the round</dd>
+      <dt>around</dt><dd>repeat until you are back at the start of the round</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h3>The math</h3>
+    <p>A round is a circle, so it needs <i>circumference ÷ stitch width</i> stitches.
+      Near the start every shape is almost flat, so each round grows by
+      <b>2π × stitch height ÷ stitch width</b>. For stitches about as tall as they are wide,
+      that is 2π ≈ 6.28. That's why most circles add 6 stitches each round.</p>
+  </div>
+
+  <div class="card">
+    <h3>Privacy</h3>
+    <p>Everything runs on your phone. Your patterns are never uploaded. The app only
+      remembers where you stopped, on this phone.</p>
+  </div>
+
+  <p class="small">Loop Logic · <a href="https://github.com/claireeatscookies/loop-logic">source code on GitHub</a></p>
+</section>
+
+</main>
+
+<nav class="tabs" aria-label="Screens">
+  <a href="#make" data-tab="make">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M5 9c5 2 9 2 14 0M5 15c5-2 9-2 14 0M12 4c-3 5-3 11 0 16"/></svg>Make</a>
+  <a href="#check" data-tab="check">
+    <svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg>Check</a>
+  <a href="#crochet" data-tab="crochet">
+    <svg viewBox="0 0 24 24"><path d="M6 20L17 6"/><path d="M17 6c1-2 4-1 3 1l-2 1"/></svg>Crochet</a>
+  <a href="#help" data-tab="help">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Help</a>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>

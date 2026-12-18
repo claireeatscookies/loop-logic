@@ -13,8 +13,33 @@ Loop Logic reads crochet patterns the way a computer reads code. It can:
 - **explain** a pattern stitch by stitch, which helps beginners and younger crocheters
 - **design** patterns with math (the *Stitch Solver*): choose a shape and your gauge, and it works out every round
 - **show** all of this in a **web app** with pictures and a one-stitch-at-a-time guide
+- **go with you** as a **phone app**: free, works offline, nothing to download from an app store
 
-<img src="docs/web-design.png" width="760" alt="The Loop Logic web app">
+## 📱 Phone app
+
+**Open it here: <https://claireeatscookies.github.io/loop-logic/>**
+
+<img src="docs/qr-code.png" width="160" alt="QR code for the Loop Logic phone app">
+
+Scan the QR code with a phone camera, then add the app to the home screen:
+
+- **iPhone / iPad:** in Safari, tap **Share** → **Add to Home Screen**
+- **Android:** in Chrome, tap **⋮** → **Install app**
+
+<img src="docs/phone-make.png" width="260" alt="Making a pattern on a phone"> <img src="docs/phone-steps.png" width="260" alt="Crocheting step by step on a phone">
+
+It is made for crocheting with the phone next to you:
+
+- **tap anywhere on the big card** for the next stitch, since your hands are busy
+- the circle shows the last round's stitches: grey = done, coloured = work into these now
+- the **screen stays on**, the phone **buzzes** when a round is done (Android), and the app **remembers where you stopped**
+- after the first visit it **works without the internet**, and nothing is uploaded
+
+How it works: the app runs the same Python code in `src/looplogic/` inside the phone's browser,
+using [Pyodide](https://pyodide.org). There is no separate phone version of the math, so any change
+to the Python code shows up in the app too.
+
+<img src="docs/web-design.png" width="760" alt="The Loop Logic web app on a computer">
 
 ## Quick start
 
@@ -48,6 +73,24 @@ To make a single web page you can save, print or share (no app needed to open it
 looplogic design --shape egg --size 40 --height 60 --html egg.html
 looplogic steps examples/ball.txt --html ball.html
 ```
+
+### Publish the phone app (GitHub Pages)
+
+The phone app is just files in this repository (`index.html` and the `app/` folder), so GitHub can host it for free:
+
+1. On GitHub, open the repository → **Settings** → **Pages**.
+2. Under **Build and deployment**, set **Source** to *Deploy from a branch*, **Branch** to `main` and the folder to `/ (root)`. Click **Save**.
+3. Wait a minute or two. The app is then live at `https://claireeatscookies.github.io/loop-logic/`.
+
+Every `git push` updates the app automatically. Phones get the new version the next time they open it online.
+
+To try the phone app on your computer before pushing:
+
+```bash
+python -m http.server 8000
+```
+
+then open <http://localhost:8000/app/>. (Opening `app/index.html` by double-clicking doesn't work, because browsers block loading the Python files from a plain file.)
 
 ### Design a pattern from a shape (Stitch Solver)
 
@@ -259,9 +302,14 @@ src/looplogic/
     checker.py     counts stitches round by round and finds problems
     shapes.py      the simple ball generator (`sphere`)
     solver.py      the Stitch Solver: any shape + gauge -> pattern
-    web.py         the web app and the HTML pages
+    render.py      drawings and step-by-step data (shared by both apps)
+    api.py         what the phone app calls (JSON in, JSON out)
+    web.py         the desktop web app (`looplogic serve`)
     visualize.py   draws the side view for `sphere`
     cli.py         the `looplogic` command
+app/               the phone app: index.html, app.js, app.css, sw.js (offline), icons
+index.html         sends visitors from the site's front page to app/
+tools/             make_icons.py draws the app icons and the QR code
 examples/          sample patterns (one correct, one with mistakes)
 tests/             automated tests (run with `pytest`)
 ```
